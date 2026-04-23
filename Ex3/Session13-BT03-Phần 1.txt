@@ -1,0 +1,19 @@
+Session13-BT03-Phần 1
+- Thiếu CascadeType.ALL lại gây ra lỗi trên tại vì Hibernate KHÔNG tự động lưu object con nếu không cấu hình cascade
+- Nên dùng FetchType.LAZY cho danh sách chi tiết thuốc tại vì Lazy giúp Giảm query, Tăng tốc độ, Tiết kiệm RAM
+
+Phần 2: Vẽ sơ đồ
+		     session.save(prescription)
+        			|
+       				V
+			Hibernate kiểm tra entity
+        			|
+        			v
+			Thấy details kiểm tra Có cascade = ALL ?
+				|
+			     -------
+			  Có |     | Không
+			     v	   V
+			Save 	  Lỗi: TransientObjectException	
+			từng
+			Detail
